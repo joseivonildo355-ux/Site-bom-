@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Angelo ❤ Amanda</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff5f8f,#ff9eb5);
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.topo{
+text-align:center;
+padding:40px 20px;
+}
+
+.topo h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:25px;
+margin-bottom:25px;
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-top:0;
+}
+
+button{
+background:white;
+color:#ff3f75;
+border:none;
+padding:15px 30px;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+margin-top:10px;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.quiz{
+margin-top:20px;
+}
+
+.pergunta{
+margin-bottom:30px;
+}
+
+label{
+display:block;
+margin:10px 0;
+font-size:18px;
+}
+
+.resultado{
+font-size:25px;
+font-weight:bold;
+text-align:center;
+margin-top:20px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+font-size:18px;
+}
+
+.coracao{
+position:fixed;
+font-size:25px;
+animation:subir 5s linear infinite;
+opacity:0.7;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+100%{
+transform:translateY(-100vh);
+opacity:1;
+}
+}
+
+#sim{
+position:absolute;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="topo">
+
+<h1>Angelo ❤ Amanda</h1>
+
+<p>
+Esse site foi feito especialmente pra garota mais incrível desse mundo 😌❤
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>💌 Uma mensagem pra você</h2>
+
+<p>
+Amanda, talvez isso seja só um site...
+mas foi uma forma diferente que encontrei pra mostrar o quanto você é importante pra mim.
+</p>
+
+<p>
+Você é minha pessoa favorita no mundo inteiro ❤
+</p>
+
+</div>
+
+<div class="card quiz">
+
+<h2>😂 Quiz: Você conhece o Angelo?</h2>
+
+<form id="quizForm">
+
+<div class="pergunta">
+<h3>🍛 Qual comida o Angelo mais gosta?</h3>
+
+<label><input type="radio" name="q1" value="0"> Lasanha</label>
+<label><input type="radio" name="q1" value="1"> Arroz</label>
+<label><input type="radio" name="q1" value="0"> Feijão</label>
+<label><input type="radio" name="q1" value="0"> Macarronada</label>
+</div>
+
+<div class="pergunta">
+<h3>❤ Quem o Angelo mais ama?</h3>
+
+<label><input type="radio" name="q2" value="0"> A irmã dele</label>
+<label><input type="radio" name="q2" value="0"> A mãe dele</label>
+<label><input type="radio" name="q2" value="1"> Amanda</label>
+<label><input type="radio" name="q2" value="0"> A sobrinha dele</label>
+</div>
+
+<div class="pergunta">
+<h3>😂 Quem o Angelo menos gosta?</h3>
+
+<label><input type="radio" name="q3" value="0"> O vizinho</label>
+<label><input type="radio" name="q3" value="1"> A sogra KKKK</label>
+<label><input type="radio" name="q3" value="0"> O amigo dele</label>
+<label><input type="radio" name="q3" value="0"> O primo</label>
+</div>
+
+<div class="pergunta">
+<h3>😍 Quem é a mulher mais linda do mundo?</h3>
+
+<label><input type="radio" name="q4" value="0"> Beyoncé</label>
+<label><input type="radio" name="q4" value="0"> Rihanna</label>
+<label><input type="radio" name="q4" value="1"> Amanda</label>
+<label><input type="radio" name="q4" value="0"> Taylor Swift</label>
+</div>
+
+<div class="pergunta">
+<h3>✨ Quem deixa o Angelo mais feliz?</h3>
+
+<label><input type="radio" name="q5" value="0"> O videogame</label>
+<label><input type="radio" name="q5" value="1"> Amanda</label>
+<label><input type="radio" name="q5" value="0"> Dormir</label>
+<label><input type="radio" name="q5" value="0"> Futebol</label>
+</div>
+
+<button type="button" onclick="corrigirQuiz()">
+Ver resultado ❤
+</button>
+
+</form>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<div class="card">
+
+<h2>❤ Motivos pelos quais eu amo você</h2>
+
+<p>✔ Seu sorriso</p>
+<p>✔ Seu jeitinho</p>
+<p>✔ Porque você me faz feliz</p>
+<p>✔ Porque minha vida ficou melhor depois de você</p>
+<p>✔ Porque você é literalmente minha pessoa favorita</p>
+
+</div>
+
+<div class="card" style="text-align:center; position:relative; height:300px;">
+
+<h2>😳 Amanda... você me ama?</h2>
+
+<p>
+Tenta clicar no SIM 😈❤
+</p>
+
+<button
+id="sim"
+onclick="abrirMusica()"
+onmouseover="moverSim()"
+style="
+left:40%;
+top:140px;
+font-size:22px;
+padding:15px 40px;
+">
+SIM ❤
+</button>
+
+<button
+style="
+margin-top:120px;
+background:#ff3f75;
+color:white;
+font-size:22px;
+padding:15px 40px;
+">
+NÃO 😡
+</button>
+
+</div>
+
+<footer>
+Feito com amor por Angelo ❤
+</footer>
+
+</div>
+
+<script>
+
+function corrigirQuiz(){
+
+let total = 0;
+
+const respostas = document.querySelectorAll('input[type=\"radio\"]:checked');
+
+respostas.forEach((resposta)=>{
+total += Number(resposta.value);
+});
+
+let mensagem = '';
+
+if(total == 5){
+mensagem = '😍 Você conhece MUITO o Angelo! Perfeita demais ❤';
+}
+else if(total >= 3){
+mensagem = '😌 Você conhece bem o Angelo ❤';
+}
+else{
+mensagem = '😂 Acho que precisamos namorar mais um pouquinho!';
+}
+
+document.getElementById('resultado').innerHTML =
+'Você acertou ' + total + '/5 perguntas!<br><br>' + mensagem;
+
+}
+
+function moverSim(){
+
+const botao = document.getElementById('sim');
+
+const largura = window.innerWidth - 200;
+const altura = window.innerHeight - 200;
+
+const novaX = Math.random() * largura;
+const novaY = Math.random() * altura;
+
+botao.style.left = novaX + 'px';
+botao.style.top = novaY + 'px';
+
+}
+
+function abrirMusica(){
+
+window.open('https://youtu.be/izGwDsrQ1eQ?si=Y6xWZ9X2Jm2Y5q0R');
+
+}
+
+for(let i=0;i<30;i++){
+
+let coracao = document.createElement('div');
+
+coracao.innerHTML = '❤';
+
+coracao.classList.add('coracao');
+
+coracao.style.left = Math.random()*100 + 'vw';
+
+coracao.style.animationDuration =
+(Math.random()*3 + 3) + 's';
+
+document.body.appendChild(coracao);
+
+}
+
+</script>
+
+</body>
+</html>
